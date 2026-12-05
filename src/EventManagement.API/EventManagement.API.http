@@ -1,0 +1,59 @@
+@baseUrl = http://localhost:5050
+
+### 1. Health Check
+GET {{baseUrl}}/health
+
+### 2. Register New Participant
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Ananya Iyer",
+  "email": "ananya@samaroh.com",
+  "password": "Password@123!",
+  "department": "Product",
+  "phoneNumber": "+919876543210"
+}
+
+### 3. Login (Seeded Super Admin)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@samaroh.com",
+  "password": "Admin@123!"
+}
+
+### 4. Get Profile (replace {{token}} with accessToken)
+GET {{baseUrl}}/api/auth/profile
+Authorization: Bearer {{token}}
+
+### 5. Update Profile
+PUT {{baseUrl}}/api/auth/profile
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fullName": "Samaroh Super Admin",
+  "department": "Enterprise IT",
+  "bio": "Managing Events Management Pvt Ltd platform.",
+  "phoneNumber": "+919999999999"
+}
+
+### 6. Forgot Password
+POST {{baseUrl}}/api/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "participant@samaroh.com"
+}
+
+### 7. Reset Password
+POST {{baseUrl}}/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "email": "participant@samaroh.com",
+  "token": "<resetTokenFromForgotPassword>",
+  "newPassword": "NewPassword@123!"
+}

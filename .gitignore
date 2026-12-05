@@ -1,0 +1,32 @@
+# .NET
+bin/
+obj/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+*.nupkg
+TestResults/
+coverage/
+
+# Secrets & local config
+appsettings.Development.json
+appsettings.*.local.json
+.env
+.env.*
+!.env.example
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.vite/
+*.local
+
+# macOS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.swp
